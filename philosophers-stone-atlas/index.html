@@ -728,6 +728,35 @@ core=core.replace(cameraDynamicsAnchor,cameraDynamicsReplacement);
         if(!core.includes(settleThrowAnchor)) throw new Error('Throw release anchor was not found.');
         core=core.replace(settleThrowAnchor,settleThrowReplacement);
 
+        // Native slider tooltips can outlive a touch-to-scroll gesture: WebKit may
+        // cancel the input pointer without dispatching pointerleave or blur.
+        // Patch the native tooltip lifecycle, keeping the three sliders and all
+        // existing hover behavior intact.
+        const sliderTooltipAnchor=`    function installSliderTooltips() {
+      for (const input of rangeInputs) {`;
+        const sliderTooltipReplacement=`    function installSliderTooltips() {
+      const dismissOtherTooltips = (event) => {
+        if (!rangeInputs.includes(event.target)) hideSliderTooltip();
+        if (!aspectTooltipDefs.some(def => def.node === event.target)) hideAspectTooltip();
+      };
+      const dismissAllTooltips = () => {
+        hideSliderTooltip();
+        hideAspectTooltip();
+      };
+      document.addEventListener('pointerdown', dismissOtherTooltips, true);
+      document.addEventListener('click', dismissOtherTooltips, true);
+      document.addEventListener('focusin', dismissOtherTooltips, true);
+      document.addEventListener('keydown', dismissOtherTooltips, true);
+      document.addEventListener('wheel', dismissAllTooltips, { capture: true, passive: true });
+      document.addEventListener('pointercancel', dismissAllTooltips, true);
+      document.addEventListener('pointerup', (event) => {
+        if (event.pointerType === 'touch') dismissAllTooltips();
+      }, true);
+      window.addEventListener('blur', dismissAllTooltips);
+      for (const input of rangeInputs) {`;
+        if (!core.includes(sliderTooltipAnchor)) throw new Error('Native slider tooltip anchor was not found.');
+        core=core.replace(sliderTooltipAnchor,sliderTooltipReplacement);
+
         const pointerDownAnchor=`    renderer.domElement.addEventListener('pointerdown', (e) => {
       rememberPointer(e);`;
         const pointerDownReplacement=`    renderer.domElement.addEventListener('pointerdown', (e) => {
