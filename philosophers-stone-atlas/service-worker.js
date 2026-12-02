@@ -1,5 +1,5 @@
-const CACHE_NAME = 'philosophers-stone-atlas-offline-v16';
-// revision: 2026-12-02 Dismiss stale slider percentage tips after touch scrolling and unrelated activity.
+const CACHE_NAME = 'philosophers-stone-atlas-offline-v15';
+// revision: 2026-12-02 Replace downloadable monograph and first-page preview (103 pages).
 const CACHE_PREFIX = 'philosophers-stone-atlas-offline-';
 
 const PRECACHE = [
