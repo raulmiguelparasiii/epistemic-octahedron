@@ -1,5 +1,5 @@
-const CACHE_NAME = 'philosophers-stone-atlas-offline-v16';
-// revision: 2026-12-02 Replace downloadable monograph and first-page preview (104 pages).
+const CACHE_NAME = 'philosophers-stone-atlas-offline-v17';
+// revision: 2026-12-03 Replace downloadable monograph and first-page preview (106 pages).
 const CACHE_PREFIX = 'philosophers-stone-atlas-offline-';
 
 const PRECACHE = [
